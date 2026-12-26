@@ -1,0 +1,19 @@
+# Node dependencies
+node_modules/
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Uploaded photos (may be personal)
+server/uploads/

@@ -1,0 +1,24 @@
+{
+  "name": "vit-campus-lost-found-portal",
+  "version": "1.0.0",
+  "description": "Full-Stack VIT Campus Lost & Found Portal with Institutional Privacy Shield",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "node scripts/dev.js",
+    "build:client": "npm --prefix client run build",
+    "db:init": "node server/scripts/init-db.js",
+    "install:all": "npm --prefix server install && npm --prefix client install"
+  },
+  "keywords": [
+    "vit",
+    "lost-and-found",
+    "full-stack",
+    "react",
+    "nodejs",
+    "express",
+    "mysql"
+  ],
+  "author": "Preethikshabala V",
+  "license": "ISC"
+}
