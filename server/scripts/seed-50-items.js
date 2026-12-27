@@ -1,8 +1,6 @@
 const mysql = require("mysql2/promise");
 const path = require("path");
-require("dotenv").config({
-  path: path.join(__dirname, "..", ".env"),
-});
+const dbOptions = require("../config/dbOptions");
 
 const items = [
   // 1
@@ -658,10 +656,7 @@ const items = [
 
 async function main() {
   const connection = await mysql.createConnection({
-    host: process.env.DATABASE_HOST,
-    port: Number(process.env.DATABASE_PORT || 3306),
-    user: process.env.DATABASE_USER,
-    password: process.env.DATABASE_PASSWORD,
+    ...dbOptions,
     database: process.env.DATABASE_NAME || "vit_lost_found",
   });
 

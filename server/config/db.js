@@ -1,12 +1,8 @@
 const mysql = require('mysql2/promise');
-const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+const dbOptions = require('./dbOptions');
 
 const pool = mysql.createPool({
-  host: process.env.DATABASE_HOST || 'localhost',
-  port: parseInt(process.env.DATABASE_PORT, 10) || 3306,
-  user: process.env.DATABASE_USER || 'root',
-  password: process.env.DATABASE_PASSWORD || '',
+  ...dbOptions,
   database: process.env.DATABASE_NAME || 'vit_lost_found',
   waitForConnections: true,
   connectionLimit: 15,
@@ -14,6 +10,12 @@ const pool = mysql.createPool({
   enableKeepAlive: true,
   keepAliveInitialDelay: 0,
   timezone: '+05:30' // Indian Standard Time for VIT
+});
+
+// Keep MySQL's NOW() in the same time zone the driver assumes above. Without
+// this, on a server not set to IST, every new verification code looks expired.
+pool.on('connection', (connection) => {
+  connection.query("SET time_zone = '+05:30'");
 });
 
 // Test connection on startup

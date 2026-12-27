@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const mysql = require('mysql2/promise');
-require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+const dbOptions = require('../config/dbOptions');
 
 async function initDatabase() {
   console.log('====================================================');
@@ -9,10 +9,7 @@ async function initDatabase() {
   console.log('====================================================');
 
   const config = {
-    host: process.env.DATABASE_HOST || 'localhost',
-    port: parseInt(process.env.DATABASE_PORT, 10) || 3306,
-    user: process.env.DATABASE_USER || 'root',
-    password: process.env.DATABASE_PASSWORD || '',
+    ...dbOptions,
     multipleStatements: true,
   };
 
